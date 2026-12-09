@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopCopy AI - Product Story Generator</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #1a73e8;
+            text-align: center;
+            margin-bottom: 5px;
+        }
+        p.subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 8px;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #1557b0;
+        }
+        .output-box {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #eef4ff;
+            border-left: 5px solid #1a73e8;
+            border-radius: 6px;
+            display: none;
+            white-space: pre-line;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>✨ ShopCopy AI</h1>
+    <p class="subtitle">तुमच्या प्रोडक्टसाठी आकर्षक विक्रीची स्टोरी तयार करा</p>
+
+    <label for="productName">प्रोडक्टचे नाव (Product Name):</label>
+    <input type="text" id="productName" placeholder="उदा. Organic Bamboo Toothbrush">
+
+    <label for="features">मुख्य वैशिष्ट्ये (Key Features):</label>
+    <textarea id="features" rows="4" placeholder="उदा. 100% Eco-friendly, Soft bristles, Plastic-free..."></textarea>
+
+    <label for="tone">स्टोरीचा प्रकार (Tone):</label>
+    <select id="tone">
+        <option value="emotional">भावनिक आणि आकर्षक (Emotional & Engaging)</option>
+        <option value="professional">प्रोफेशनल (Professional)</option>
+        <option value="persuasive">विक्री वाढवणारे (Sales & Persuasive)</option>
+    </select>
+
+    <button onclick="generateStory()">Generate Product Story 🚀</button>
+
+    <div class="output-box" id="resultBox"></div>
+</div>
+
+<script>
+    function generateStory() {
+        const name = document.getElementById('productName').value;
+        const features = document.getElementById('features').value;
+        const tone = document.getElementById('tone').value;
+        const resultBox = document.getElementById('resultBox');
+
+        if (!name || !features) {
+            alert("कृपया प्रोडक्टचे नाव आणि वैशिष्ट्ये दोन्ही भरा!");
+            return;
+        }
+
+        let story = "";
+        if (tone === "emotional") {
+            story = `🌟 सादर करत आहोत ${name}!\n\nप्रत्येक छोट्या बदलातून मोठी सुरुवात होते. जेव्हा तुम्ही ${name} निवडता, तेव्हा तुम्ही फक्त एक वस्तू घेत नाही, तर एक उत्तम अनुभव निवडता.\n\nयाची खास वैशिष्ट्ये:\n✅ ${features}\n\nआजच तुमचे जीवन अधिक सुंदर बनवा!`;
+        } else if (tone === "professional") {
+            story = `📌 ${name} - उत्तम दर्जा आणि विश्वास\n\nआधुनिक गरजा लक्षात घेऊन ${name} डिझाइन केले गेले आहे.\n\nमुख्य वैशिष्ट्ये:\n• ${features}\n\nसर्वोत्तम कामगिरीसाठी आजच ऑर्डर करा.`;
+        } else {
+            story = `🔥 तुमची शोध मोहीम इथेच थांबते! भेटा नवीन ${name} ला!\n\nतुम्हाला हे का आवडेल?\n👉 ${features}\n\nमर्यादित स्टॉक उपलब्ध — आत्ताच खरेदी करा आणि फरक अनुभवा!`;
+        }
+
+        resultBox.style.display = "block";
+        resultBox.innerText = story;
+    }
+</script>
+
+</body>
+</html>
