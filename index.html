@@ -3,121 +3,234 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ShopCopy AI - Product Story Generator</title>
+    <title>ShopCopy AI — High-Converting E-Commerce Copywriter</title>
     <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --border: #334155;
+        }
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f4f7f6;
-            color: #333;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
             margin: 0;
             padding: 20px;
+            line-height: 1.6;
+        }
+        .navbar {
+            max-width: 800px;
+            margin: 0 auto 30px auto;
             display: flex;
-            justify-content: center;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: #818cf8;
+            letter-spacing: -0.5px;
+        }
+        .badge {
+            background: rgba(79, 70, 229, 0.2);
+            color: #a5b4fc;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .hero {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 35px auto;
+        }
+        .hero h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+        .hero p {
+            color: var(--muted);
+            font-size: 16px;
         }
         .container {
-            max-width: 600px;
-            width: 100%;
-            background: #ffffff;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
-        h1 {
-            color: #1a73e8;
-            text-align: center;
-            margin-bottom: 5px;
-        }
-        p.subtitle {
-            text-align: center;
-            color: #666;
-            margin-bottom: 25px;
+            max-width: 650px;
+            margin: 0 auto;
+            background: var(--card);
+            padding: 28px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
         }
         label {
-            font-weight: bold;
             display: block;
-            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #e2e8f0;
         }
         input, textarea, select {
             width: 100%;
-            padding: 12px;
-            margin-bottom: 20px;
-            border: 1px solid #ccc;
+            padding: 12px 14px;
+            margin-bottom: 18px;
+            background: #0f172a;
+            border: 1px solid var(--border);
             border-radius: 8px;
+            color: white;
+            font-size: 15px;
             box-sizing: border-box;
-            font-size: 16px;
         }
-        button {
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #818cf8;
+        }
+        .btn-primary {
             width: 100%;
             padding: 14px;
-            background-color: #1a73e8;
+            background: var(--primary);
             color: white;
             border: none;
             border-radius: 8px;
-            font-size: 18px;
-            font-weight: bold;
+            font-size: 16px;
+            font-weight: 700;
             cursor: pointer;
+            transition: background 0.2s;
         }
-        button:hover {
-            background-color: #1557b0;
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+        .output-container {
+            margin-top: 25px;
+            display: none;
+        }
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .copy-btn {
+            background: #334155;
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .copy-btn:hover {
+            background: #475569;
         }
         .output-box {
-            margin-top: 25px;
-            padding: 20px;
-            background-color: #eef4ff;
-            border-left: 5px solid #1a73e8;
-            border-radius: 6px;
-            display: none;
+            background: #0f172a;
+            padding: 18px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
             white-space: pre-line;
+            font-size: 15px;
+            color: #e2e8f0;
         }
+        .pricing {
+            max-width: 650px;
+            margin: 40px auto 20px auto;
+            text-align: center;
+            padding: 25px;
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 16px;
+            border: 1px dashed var(--border);
+        }
+        .pricing h3 { margin-top: 0; color: #a5b4fc; }
+        .pricing p { color: var(--muted); font-size: 14px; margin-bottom: 0; }
     </style>
 </head>
 <body>
 
+<div class="navbar">
+    <div class="logo">⚡ ShopCopy AI</div>
+    <span class="badge">Global E-Commerce Edition</span>
+</div>
+
+<div class="hero">
+    <h1>Turn Simple Product Specs Into High-Converting Sales Copy</h1>
+    <p>Built for Shopify, Amazon & DTC brands. Generate persuasive product descriptions and ad hooks in seconds.</p>
+</div>
+
 <div class="container">
-    <h1>✨ ShopCopy AI</h1>
-    <p class="subtitle">तुमच्या प्रोडक्टसाठी आकर्षक विक्रीची स्टोरी तयार करा</p>
-
-    <label for="productName">प्रोडक्टचे नाव (Product Name):</label>
-    <input type="text" id="productName" placeholder="उदा. Organic Bamboo Toothbrush">
-
-    <label for="features">मुख्य वैशिष्ट्ये (Key Features):</label>
-    <textarea id="features" rows="4" placeholder="उदा. 100% Eco-friendly, Soft bristles, Plastic-free..."></textarea>
-
-    <label for="tone">स्टोरीचा प्रकार (Tone):</label>
-    <select id="tone">
-        <option value="emotional">भावनिक आणि आकर्षक (Emotional & Engaging)</option>
-        <option value="professional">प्रोफेशनल (Professional)</option>
-        <option value="persuasive">विक्री वाढवणारे (Sales & Persuasive)</option>
+    <label for="platform">Target Platform</label>
+    <select id="platform">
+        <option value="shopify">Shopify Product Description (SEO + Storytelling)</option>
+        <option value="amazon">Amazon Bullet Points & Listing</option>
+        <option value="social">TikTok / Instagram Ad Hook & Caption</option>
     </select>
 
-    <button onclick="generateStory()">Generate Product Story 🚀</button>
+    <label for="productName">Product Name</label>
+    <input type="text" id="productName" placeholder="e.g., AeroPress Go Travel Coffee Maker">
 
-    <div class="output-box" id="resultBox"></div>
+    <label for="features">Key Features & Benefits</label>
+    <textarea id="features" rows="4" placeholder="e.g., Brews in 60 seconds, compact & lightweight, BPA-free, includes travel mug..."></textarea>
+
+    <label for="tone">Brand Voice</label>
+    <select id="tone">
+        <option value="persuasive">Bold & Persuasive (Conversion Focused)</option>
+        <option value="luxury">Minimalist & Premium</option>
+        <option value="friendly">Warm & Customer-Friendly</option>
+    </select>
+
+    <button class="btn-primary" onclick="generateCopy()">Generate High-Converting Copy ✨</button>
+
+    <div class="output-container" id="outputContainer">
+        <div class="output-header">
+            <span style="font-size: 14px; font-weight: 600; color: #a5b4fc;">Generated Copy:</span>
+            <button class="copy-btn" onclick="copyText()">📋 Copy Text</button>
+        </div>
+        <div class="output-box" id="resultBox"></div>
+    </div>
+</div>
+
+<div class="pricing">
+    <h3>🚀 Pro Plan — $19/month</h3>
+    <p>Unlock unlimited AI generations, bulk CSV exports, and direct Shopify sync. (Coming Soon)</p>
 </div>
 
 <script>
-    function generateStory() {
-        const name = document.getElementById('productName').value;
-        const features = document.getElementById('features').value;
+    function generateCopy() {
+        const platform = document.getElementById('platform').value;
+        const name = document.getElementById('productName').value.trim();
+        const features = document.getElementById('features').value.trim();
         const tone = document.getElementById('tone').value;
-        const resultBox = document.getElementById('resultBox');
 
         if (!name || !features) {
-            alert("कृपया प्रोडक्टचे नाव आणि वैशिष्ट्ये दोन्ही भरा!");
+            alert("Please enter both your product name and key features.");
             return;
         }
 
-        let story = "";
-        if (tone === "emotional") {
-            story = `🌟 सादर करत आहोत ${name}!\n\nप्रत्येक छोट्या बदलातून मोठी सुरुवात होते. जेव्हा तुम्ही ${name} निवडता, तेव्हा तुम्ही फक्त एक वस्तू घेत नाही, तर एक उत्तम अनुभव निवडता.\n\nयाची खास वैशिष्ट्ये:\n✅ ${features}\n\nआजच तुमचे जीवन अधिक सुंदर बनवा!`;
-        } else if (tone === "professional") {
-            story = `📌 ${name} - उत्तम दर्जा आणि विश्वास\n\nआधुनिक गरजा लक्षात घेऊन ${name} डिझाइन केले गेले आहे.\n\nमुख्य वैशिष्ट्ये:\n• ${features}\n\nसर्वोत्तम कामगिरीसाठी आजच ऑर्डर करा.`;
+        let output = "";
+
+        if (platform === "shopify") {
+            output = `✨ Meet the ${name} — Designed to Upgrade Your Everyday Routine\n\nTired of settling for average? The ${name} combines thoughtful design with unmatched performance so you get the best results every single time.\n\nWhy Customers Love It:\n• ${features.split(',').join('\n• ')}\n\nWhether you're upgrading your daily essentials or looking for the perfect gift, ${name} delivers quality you can feel from day one.\n\n👉 Click "Add to Cart" today and experience the difference!`;
+        } else if (platform === "amazon") {
+            output = `🔥 ${name.toUpperCase()} — PREMIUM PERFORMANCE & RELIABILITY\n\n✅ KEY HIGHLIGHTS:\n• ${features.split(',').join('\n• ')}\n\n✅ BUILT FOR EVERYDAY USE: Engineered with durability and ease-of-use in mind.\n✅ SATISFACTION GUARANTEED: Backed by our hassle-free customer support.\n\n📦 Order now while stock lasts!`;
         } else {
-            story = `🔥 तुमची शोध मोहीम इथेच थांबते! भेटा नवीन ${name} ला!\n\nतुम्हाला हे का आवडेल?\n👉 ${features}\n\nमर्यादित स्टॉक उपलब्ध — आत्ताच खरेदी करा आणि फरक अनुभवा!`;
+            output = `🛑 Stop scrolling if you haven't seen the ${name} yet!\n\nHere’s why everyone is talking about it:\n✨ ${features}\n\nHonestly, once you try it, you won’t go back. 👇\n\n🔗 Tap the link in bio to grab yours before it sells out! #MustHave #EcommerceFinds`;
         }
 
-        resultBox.style.display = "block";
-        resultBox.innerText = story;
+        document.getElementById('resultBox').innerText = output;
+        document.getElementById('outputContainer').style.display = "block";
+    }
+
+    function copyText() {
+        const text = document.getElementById('resultBox').innerText;
+        navigator.clipboard.writeText(text);
+        const btn = document.querySelector('.copy-btn');
+        btn.innerText = "✅ Copied!";
+        setTimeout(() => { btn.innerText = "📋 Copy Text"; }, 2000);
     }
 </script>
 
